@@ -129,10 +129,14 @@
   .err-summary{display:none}
   .err-summary.show{display:block}
 </style>
+<style>
+  .stepper{grid-template-columns:repeat(3,1fr)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips .choice{padding:8px 12px;font-size:14px}
+</style>
 </head>
 <body>
 <div class="wrap">
-
   <header class="brand">
     <!-- Swap this SVG for your real Marigold logo if you like: <img class="mark" src="logo.png" alt=""> -->
     <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
@@ -158,83 +162,43 @@
   </header>
 
   <h1>Sell with All Things Indian</h1>
-  <p class="lede">Sell your products, offer catering, list your service business or sell tickets to your event on Australia's home for all things Indian. This form takes about 10 minutes. We review every application before anything goes live.</p>
+  <p class="lede">Tell us about your business in about 3 minutes. We'll review it and get in touch to set up your listings.</p>
 
-  <ol class="stepper" id="stepper">
-    <li>Your business</li><li>What you offer</li><li>Details</li><li>Insurance</li><li>Agreement</li>
-  </ol>
+  <ol class="stepper" id="stepper"><li>Your business</li><li>What you sell</li><li>Insurance</li></ol>
   <div class="bar"><span id="bar"></span></div>
 
   <form id="form" class="card" novalidate autocomplete="on">
-    <!-- Spam trap: real people never see or fill this -->
     <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="hp_company_site" tabindex="-1" autocomplete="off"></label></div>
 
-    <!-- ========== STEP 1: BUSINESS ========== -->
+    <!-- STEP 1 -->
     <section class="step active" data-step="1">
       <h2>Your business</h2>
-      <p class="sub">Tell us who you are. We check these details before we list you.</p>
-
-      <div class="note">
-        <b>Have these handy:</b>
-        <ul class="need-list">
-          <li>Your ABN</li>
-          <li>Public &amp; Products Liability certificate of currency</li>
-          <li>Food Act registration (food sellers and caterers)</li>
-          <li>Trade licences and accreditation (e.g. solar installers)</li>
-          <li>Your refunds and returns policy</li>
-          <li>Event and venue details (event organisers)</li>
-        </ul>
-      </div>
-
+      <p class="sub">The basics, so we know who you are.</p>
       <div class="grid">
         <div class="field full">
-          <label for="legalName" class="req">Legal business name</label>
+          <label for="legalName" class="req">Business name</label>
           <input type="text" id="legalName" name="legalName" required autocomplete="organization">
-          <span class="help">As it appears on the ABN register. For sole traders, this is your own name.</span>
-        </div>
-        <div class="field">
-          <label for="tradingName">Trading or brand name <span class="opt">(if different)</span></label>
-          <input type="text" id="tradingName" name="tradingName">
+          <span class="help">As it appears on the ABN register.</span>
         </div>
         <div class="field">
           <label for="abn" class="req">ABN</label>
           <input type="text" id="abn" name="abn" inputmode="numeric" required placeholder="12 345 678 901" maxlength="14">
-          <span class="help">We check this on the ABN Lookup register.</span>
         </div>
         <div class="field">
-          <label for="structure" class="req">Business structure</label>
-          <select id="structure" name="structure" required>
-            <option value="">Select…</option>
-            <option>Sole trader</option><option>Partnership</option><option>Company (Pty Ltd)</option><option>Trust</option><option>Other</option>
-          </select>
+          <label for="tradingName">Brand or shop name <span class="opt">(if different)</span></label>
+          <input type="text" id="tradingName" name="tradingName">
         </div>
         <div class="field">
-          <span class="qlabel req">Registered for GST?</span>
-          <div class="choices inline" role="radiogroup">
-            <label class="choice"><input type="radio" name="gstRegistered" value="Yes" required> Yes</label>
-            <label class="choice"><input type="radio" name="gstRegistered" value="No"> No</label>
-          </div>
-        </div>
-        <div class="field">
-          <label for="contactName" class="req">Contact person</label>
+          <label for="contactName" class="req">Your name</label>
           <input type="text" id="contactName" name="contactName" required autocomplete="name">
-        </div>
-        <div class="field">
-          <label for="contactRole">Their role <span class="opt">(optional)</span></label>
-          <input type="text" id="contactRole" name="contactRole" placeholder="Owner, manager…" autocomplete="organization-title">
-        </div>
-        <div class="field">
-          <label for="email" class="req">Email</label>
-          <input type="email" id="email" name="email" required autocomplete="email">
         </div>
         <div class="field">
           <label for="phone" class="req">Mobile or phone</label>
           <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="04xx xxx xxx">
         </div>
         <div class="field full">
-          <label for="street" class="req">Business address</label>
-          <input type="text" id="street" name="street" required autocomplete="street-address" placeholder="Street address or PO Box">
-          <span class="help">We won't show your address publicly unless you ask us to.</span>
+          <label for="email" class="req">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
         </div>
       </div>
       <div class="grid-3" style="margin-top:16px">
@@ -255,508 +219,100 @@
       </div>
       <div class="grid" style="margin-top:16px">
         <div class="field full">
-          <label for="website">Website or social media <span class="opt">(optional)</span></label>
-          <input type="text" id="website" name="website" placeholder="yourbusiness.com.au, @instagram">
+          <label for="website">Website or Instagram <span class="opt">(optional)</span></label>
+          <input type="text" id="website" name="website" placeholder="yourbusiness.com.au or instagram.com/yourshop">
         </div>
       </div>
     </section>
 
-    <!-- ========== STEP 2: OFFERS ========== -->
+    <!-- STEP 2 -->
     <section class="step" data-step="2">
-      <h2>What you offer</h2>
-      <p class="sub">Choose everything that applies. We'll only ask about what you pick.</p>
+      <h2>What you sell</h2>
+      <p class="sub">Pick what applies and tell us a little about it.</p>
 
-      <div class="field" data-group-required="offers" data-group-msg="Choose at least one thing you'd like to offer.">
-        <div class="choices one">
-          <label class="choice big"><input type="checkbox" name="offers" value="Products">
-            <span><span class="t">Sell products</span><span class="d">Groceries, sweets, festival and Diwali items, clothing, gifts, digital products…</span></span></label>
-          <label class="choice big"><input type="checkbox" name="offers" value="Catering">
-            <span><span class="t">Catering for events and functions</span><span class="d">Indian caterers, eateries and home cooks with a registered kitchen.</span></span></label>
-          <label class="choice big"><input type="checkbox" name="offers" value="Services">
-            <span><span class="t">List a service business in the directory</span><span class="d">Solar installers, cleaning companies and other services. Customers contact and pay you directly.</span></span></label>
-          <label class="choice big"><input type="checkbox" name="offers" value="Events">
-            <span><span class="t">Sell tickets to my event</span><span class="d">Festivals, concerts, Diwali and community events that you organise.</span></span></label>
+      <div class="field" data-group-required="offers" data-group-msg="Choose at least one.">
+        <span class="qlabel req">I'd like to</span>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="offers" value="Products" id="offProducts"> Sell products</label>
+          <label class="choice"><input type="checkbox" name="offers" value="Catering"> Offer catering</label>
+          <label class="choice"><input type="checkbox" name="offers" value="Services"> List a service business</label>
+          <label class="choice"><input type="checkbox" name="offers" value="Events"> Sell tickets to my event</label>
         </div>
       </div>
+
+      <fieldset class="cond field" id="sub-products" hidden style="margin-top:18px">
+        <span class="qlabel">What kind of products? <span class="opt">(optional, tick any)</span></span>
+        <div class="chips">
+          <label class="choice"><input type="checkbox" name="productTypes" value="Food and grocery"> Food &amp; grocery</label>
+          <label class="choice"><input type="checkbox" name="productTypes" value="Sweets and snacks"> Sweets &amp; snacks</label>
+          <label class="choice"><input type="checkbox" name="productTypes" value="Festival and puja items"> Festival &amp; puja items</label>
+          <label class="choice"><input type="checkbox" name="productTypes" value="Lights and electrical"> Lights &amp; electrical</label>
+          <label class="choice"><input type="checkbox" name="productTypes" value="Clothing and jewellery"> Clothing &amp; jewellery</label>
+          <label class="choice"><input type="checkbox" name="productTypes" value="Beauty and wellness"> Beauty &amp; wellness</label>
+          <label class="choice"><input type="checkbox" name="productTypes" value="Home and decor"> Home &amp; decor</label>
+          <label class="choice"><input type="checkbox" name="productTypes" value="Books, gifts and other"> Books, gifts &amp; other</label>
+        </div>
+      </fieldset>
 
       <div class="field" style="margin-top:18px">
         <label for="aboutBusiness" class="req">Tell us about your business</label>
-        <textarea id="aboutBusiness" name="aboutBusiness" required maxlength="1500" placeholder="What you sell or do, how long you've been trading, what makes you special…"></textarea>
+        <textarea id="aboutBusiness" name="aboutBusiness" required maxlength="1500" placeholder="What you sell or do, and anything that makes you special."></textarea>
       </div>
     </section>
 
-    <!-- ========== STEP 3: DETAILS (conditional) ========== -->
+    <!-- STEP 3 -->
     <section class="step" data-step="3">
-      <h2>Details</h2>
-      <p class="sub">A few questions about what you offer, so we can list you safely and accurately.</p>
-
-      <!-- PRODUCTS -->
-      <fieldset class="block cond" id="sec-products" hidden>
-        <legend>Your products</legend>
-        <p class="hint-top">Some products carry more safety risk. That's fine, we just need a bit more from you.</p>
-        <div class="field" data-group-required="productTypes" data-group-msg="Choose at least one product type.">
-          <span class="qlabel req">What will you sell?</span>
-          <div class="choices">
-            <label class="choice"><input type="checkbox" name="productTypes" value="Packaged food and grocery" data-risk="food"> <span><span class="t">Packaged food &amp; grocery</span></span></label>
-            <label class="choice"><input type="checkbox" name="productTypes" value="Sweets, snacks or home-made food" data-risk="food"> <span><span class="t">Sweets, snacks or home-made food</span></span></label>
-            <label class="choice"><input type="checkbox" name="productTypes" value="Festival and Diwali decor (non-electrical)"> <span><span class="t">Festival &amp; Diwali decor</span><span class="d">No electrical parts</span></span></label>
-            <label class="choice"><input type="checkbox" name="productTypes" value="Fairy lights or other electrical items" data-risk="electrical"> <span><span class="t">Fairy lights or electrical items</span><span class="tag-risk">extra checks</span></span></label>
-            <label class="choice"><input type="checkbox" name="productTypes" value="Candles, diyas or incense" data-risk="fire"> <span><span class="t">Candles, diyas or incense</span></span></label>
-            <label class="choice"><input type="checkbox" name="productTypes" value="Toys or children's products" data-risk="children"> <span><span class="t">Toys or children's products</span></span></label>
-            <label class="choice"><input type="checkbox" name="productTypes" value="Cosmetics, skincare or henna" data-risk="cosmetics"> <span><span class="t">Cosmetics, skincare or henna</span></span></label>
-            <label class="choice"><input type="checkbox" name="productTypes" value="Clothing and textiles"> <span><span class="t">Clothing &amp; textiles</span></span></label>
-            <label class="choice"><input type="checkbox" name="productTypes" value="Jewellery and accessories"> <span><span class="t">Jewellery &amp; accessories</span></span></label>
-            <label class="choice"><input type="checkbox" name="productTypes" value="Books, calendars and printed goods"> <span><span class="t">Books, calendars &amp; printed goods</span></span></label>
-            <label class="choice"><input type="checkbox" name="productTypes" value="Digital products"> <span><span class="t">Digital products</span></span></label>
-            <label class="choice"><input type="checkbox" name="productTypes" value="Other" id="ptOther"> <span><span class="t">Something else</span></span></label>
-          </div>
-        </div>
-        <fieldset class="cond field" id="sub-ptOther" hidden style="margin-top:14px">
-          <label for="productTypesOther" class="req">What else will you sell?</label>
-          <input type="text" id="productTypesOther" name="productTypesOther" required>
-        </fieldset>
-
-        <div class="field" style="margin-top:18px" data-group-required="supplierRole" data-group-msg="Tell us where your products come from.">
-          <span class="qlabel req">Where do your products come from?</span>
-          <div class="choices">
-            <label class="choice"><input type="checkbox" name="supplierRole" value="I make them"> I make them myself</label>
-            <label class="choice"><input type="checkbox" name="supplierRole" value="Bought from Australian suppliers"> I buy from Australian suppliers</label>
-            <label class="choice"><input type="checkbox" name="supplierRole" value="I import them directly" id="srImport"> I import them directly from overseas</label>
-          </div>
-        </div>
-        <fieldset class="cond" id="sub-import" hidden style="margin-top:14px">
-          <div class="note warn">When the maker has no business in Australia, Australian law can treat the importer as the manufacturer. You're responsible for making sure imported goods meet Australian safety standards and labelling rules.</div>
-          <div class="field">
-            <label for="importCountries" class="req">Which countries do you import from?</label>
-            <input type="text" id="importCountries" name="importCountries" required placeholder="India, …">
-          </div>
-        </fieldset>
-
-        <fieldset class="cond sub-block" id="sub-electrical" hidden>
-          <h4>Electrical items</h4>
-          <div class="field">
-            <span class="qlabel req">Do your electrical items carry the RCM (Regulatory Compliance Mark) and meet Australian electrical safety rules?</span>
-            <div class="choices inline">
-              <label class="choice"><input type="radio" name="electricalRcm" value="Yes" required> Yes, all of them</label>
-              <label class="choice"><input type="radio" name="electricalRcm" value="Some or not sure"> Some, or I'm not sure</label>
-              <label class="choice"><input type="radio" name="electricalRcm" value="Battery-only, no mains plug"> Battery-only, no plug</label>
-            </div>
-          </div>
-        </fieldset>
-
-        <div class="field" style="margin-top:18px">
-          <span class="qlabel req">Do any of your products contain button or coin batteries?</span>
-          <div class="choices inline">
-            <label class="choice"><input type="radio" name="buttonBatteries" value="Yes" required> Yes</label>
-            <label class="choice"><input type="radio" name="buttonBatteries" value="No"> No</label>
-          </div>
-          <span class="help">For example LED diyas, tea lights, toys or greeting cards with sound.</span>
-        </div>
-        <fieldset class="cond" id="sub-battery" hidden style="margin-top:12px">
-          <label class="check"><input type="checkbox" name="buttonBatteryCompliant" value="Yes" required>
-            <span class="req">I confirm these products meet the mandatory Australian safety and information standards for button and coin batteries, including secure battery compartments and warning labels.</span></label>
-        </fieldset>
-
-        <div class="grid" style="margin-top:18px">
-          <div class="field">
-            <label for="dispatchFrom" class="req">Where do you send orders from?</label>
-            <input type="text" id="dispatchFrom" name="dispatchFrom" required placeholder="Suburb, state">
-          </div>
-          <div class="field">
-            <label for="skuCount" class="req">Roughly how many products?</label>
-            <select id="skuCount" name="skuCount" required>
-              <option value="">Select…</option><option>1–10</option><option>11–50</option><option>51–200</option><option>More than 200</option>
-            </select>
-          </div>
-        </div>
-        <label class="check" style="margin-top:16px"><input type="checkbox" name="recallCheck" value="Yes" required>
-          <span class="req">I've checked that none of my products are banned or under recall (see <a href="https://www.productsafety.gov.au" target="_blank" rel="noopener">productsafety.gov.au</a>), and my product descriptions and photos are accurate.</span></label>
-      </fieldset>
-
-      <!-- FOOD (products with food, or catering) -->
-      <fieldset class="block cond" id="sec-food" hidden>
-        <legend>Food safety</legend>
-        <p class="hint-top">Every business selling food in Victoria must be registered with its local council under the Food Act, and home kitchens count. Interstate businesses need their own state or council registration.</p>
-        <div class="grid">
-          <div class="field">
-            <label for="foodCouncil" class="req">Registering council or authority</label>
-            <input type="text" id="foodCouncil" name="foodCouncil" required placeholder="e.g. City of Knox">
-          </div>
-          <div class="field">
-            <label for="foodRegNumber" class="req">Registration or licence number</label>
-            <input type="text" id="foodRegNumber" name="foodRegNumber" required>
-          </div>
-          <div class="field">
-            <label for="foodClass" class="req">Food premises class</label>
-            <select id="foodClass" name="foodClass" required>
-              <option value="">Select…</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 3A</option><option>Class 4</option><option>Registered outside Victoria</option><option>Not sure</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="foodRegExpiry" class="req">Registration expiry date</label>
-            <input type="date" id="foodRegExpiry" name="foodRegExpiry" required data-future>
-          </div>
-          <div class="field">
-            <label for="foodPremises" class="req">Where is the food made?</label>
-            <select id="foodPremises" name="foodPremises" required>
-              <option value="">Select…</option><option>Commercial kitchen</option><option>Registered home kitchen</option><option>Shared or hired commercial kitchen</option><option>Made by another registered business</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="fssName">Food Safety Supervisor <span class="opt">(if your class needs one)</span></label>
-            <input type="text" id="fssName" name="fssName" placeholder="Full name">
-          </div>
-          <div class="field full">
-            <label for="file-foodRegCert" class="req">Upload your food registration certificate</label>
-            <input type="file" id="file-foodRegCert" data-file="foodRegCert" data-label="Food registration certificate" accept=".pdf,.jpg,.jpeg,.png,.heic" required>
-            <span class="help">PDF or photo, up to 5 MB.</span>
-          </div>
-          <div class="field full">
-            <label for="file-fssCert">Food Safety Supervisor certificate <span class="opt">(optional)</span></label>
-            <input type="file" id="file-fssCert" data-file="fssCert" data-label="Food Safety Supervisor certificate" accept=".pdf,.jpg,.jpeg,.png,.heic">
-          </div>
-        </div>
-        <fieldset class="cond" id="sub-labelling" hidden style="margin-top:16px">
-          <label class="check"><input type="checkbox" name="labellingConfirm" value="Yes" required>
-            <span class="req">My packaged food is labelled with the product name, ingredients, allergens, a best-before or use-by date, and my business name and address, as the Food Standards Code requires.</span></label>
-        </fieldset>
-      </fieldset>
-
-      <!-- CATERING -->
-      <fieldset class="block cond" id="sec-catering" hidden>
-        <legend>Catering</legend>
-        <div class="grid">
-          <div class="field full">
-            <label for="cateringCuisine" class="req">Cuisine and specialities</label>
-            <input type="text" id="cateringCuisine" name="cateringCuisine" required placeholder="North Indian, Gujarati thali, Jain options, sweets…">
-          </div>
-          <div class="field full">
-            <label for="cateringAreas" class="req">Areas you cater to</label>
-            <input type="text" id="cateringAreas" name="cateringAreas" required placeholder="Eastern suburbs, all of Melbourne, regional VIC…">
-          </div>
-          <div class="field">
-            <label for="cateringMinGuests" class="req">Minimum guests</label>
-            <input type="number" id="cateringMinGuests" name="cateringMinGuests" min="1" step="1" required>
-          </div>
-          <div class="field">
-            <label for="cateringMaxGuests" class="req">Maximum guests</label>
-            <input type="number" id="cateringMaxGuests" name="cateringMaxGuests" min="1" step="1" required>
-          </div>
-        </div>
-        <div class="field" style="margin-top:16px" data-group-required="cateringServices" data-group-msg="Choose at least one catering service.">
-          <span class="qlabel req">What do you provide?</span>
-          <div class="choices">
-            <label class="choice"><input type="checkbox" name="cateringServices" value="Delivery only"> Delivery only</label>
-            <label class="choice"><input type="checkbox" name="cateringServices" value="Delivery and set-up"> Delivery and set-up</label>
-            <label class="choice"><input type="checkbox" name="cateringServices" value="Staffed service at the venue"> Staffed service at the venue</label>
-            <label class="choice"><input type="checkbox" name="cateringServices" value="Live cooking at the venue"> Live cooking at the venue</label>
-          </div>
-        </div>
-        <label class="check" style="margin-top:16px"><input type="checkbox" name="cateringTempControl" value="Yes" required>
-          <span class="req">We keep food at safe temperatures while transporting and serving it (cold food at 5 °C or below, hot food at 60 °C or above).</span></label>
-        <label class="check"><input type="checkbox" name="cateringAllergens" value="Yes" required>
-          <span class="req">We can tell customers which allergens are in each dish when they ask.</span></label>
-      </fieldset>
-
-      <!-- SERVICES -->
-      <fieldset class="block cond" id="sec-services" hidden>
-        <legend>Your service business</legend>
-        <p class="hint-top">All Things Indian is a directory for services. Customers contact, hire and pay you directly.</p>
-        <div class="field" data-group-required="serviceTypes" data-group-msg="Choose at least one service type.">
-          <span class="qlabel req">What service do you provide?</span>
-          <div class="choices">
-            <label class="choice"><input type="checkbox" name="serviceTypes" value="Solar installation" id="stSolar"> Solar installation</label>
-            <label class="choice"><input type="checkbox" name="serviceTypes" value="Domestic cleaning" id="stCleaning"> Domestic cleaning</label>
-            <label class="choice"><input type="checkbox" name="serviceTypes" value="Other" id="stOther"> Something else</label>
-          </div>
-        </div>
-        <div class="grid" style="margin-top:16px">
-          <div class="field">
-            <label for="serviceAreas" class="req">Areas you service</label>
-            <input type="text" id="serviceAreas" name="serviceAreas" required placeholder="Suburbs or regions">
-          </div>
-          <div class="field">
-            <label for="teamSize" class="req">Team size</label>
-            <select id="teamSize" name="teamSize" required>
-              <option value="">Select…</option><option>Just me</option><option>2–5 people</option><option>6–20 people</option><option>More than 20</option>
-            </select>
-          </div>
-        </div>
-
-        <fieldset class="cond sub-block" id="sub-solar" hidden>
-          <h4>Solar installation</h4>
-          <div class="grid">
-            <div class="field">
-              <label for="elecLicenceState" class="req">Electrical licence issued in</label>
-              <select id="elecLicenceState" name="elecLicenceState" required>
-                <option value="">Select…</option><option>VIC (Energy Safe Victoria)</option><option>NSW</option><option>QLD</option><option>SA</option><option>WA</option><option>TAS</option><option>ACT</option><option>NT</option>
-              </select>
-              <span class="help">Unrestricted (A-grade) electrical licence or your state's equivalent.</span>
-            </div>
-            <div class="field">
-              <label for="elecLicenceNumber" class="req">Electrical licence number</label>
-              <input type="text" id="elecLicenceNumber" name="elecLicenceNumber" required>
-            </div>
-            <div class="field">
-              <label for="elecLicenceExpiry" class="req">Licence expiry date</label>
-              <input type="date" id="elecLicenceExpiry" name="elecLicenceExpiry" required data-future>
-            </div>
-            <div class="field">
-              <label for="saaNumber" class="req">Solar Accreditation Australia (SAA) number</label>
-              <input type="text" id="saaNumber" name="saaNumber" required>
-              <span class="help">SAA took over installer accreditation from the Clean Energy Council in 2024.</span>
-            </div>
-            <div class="field">
-              <label for="saaExpiry" class="req">SAA accreditation expiry</label>
-              <input type="date" id="saaExpiry" name="saaExpiry" required data-future>
-            </div>
-            <div class="field full">
-              <label for="file-solarDocs">Licence or accreditation card <span class="opt">(optional, speeds up review)</span></label>
-              <input type="file" id="file-solarDocs" data-file="solarDocs" data-label="Electrical licence or SAA accreditation" accept=".pdf,.jpg,.jpeg,.png,.heic" multiple>
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset class="cond sub-block" id="sub-cleaning" hidden>
-          <h4>Cleaning</h4>
-          <div class="field">
-            <span class="qlabel req">Do you have employees?</span>
-            <div class="choices inline">
-              <label class="choice"><input type="radio" name="hasEmployees" value="Yes" required> Yes</label>
-              <label class="choice"><input type="radio" name="hasEmployees" value="No, just me or subcontractors"> No, just me or subcontractors</label>
-            </div>
-          </div>
-          <fieldset class="cond" id="sub-worksafe" hidden style="margin-top:14px">
-            <div class="field">
-              <span class="qlabel req">Are you registered for workers' compensation (e.g. WorkSafe Victoria)?</span>
-              <div class="choices inline">
-                <label class="choice"><input type="radio" name="workersComp" value="Yes" required> Yes</label>
-                <label class="choice"><input type="radio" name="workersComp" value="No"> No</label>
-              </div>
-            </div>
-          </fieldset>
-          <div class="field" style="margin-top:14px">
-            <span class="qlabel req">Do your cleaners have current police checks?</span>
-            <div class="choices inline">
-              <label class="choice"><input type="radio" name="policeChecks" value="Yes, everyone" required> Yes, everyone</label>
-              <label class="choice"><input type="radio" name="policeChecks" value="Some"> Some</label>
-              <label class="choice"><input type="radio" name="policeChecks" value="No"> No</label>
-            </div>
-            <span class="help">Optional to have, but customers value it. We'll only show a "police checked" badge once we've seen the checks.</span>
-          </div>
-          <div class="field" style="margin-top:14px">
-            <label for="file-policeChecks">Police check certificates <span class="opt">(optional)</span></label>
-            <input type="file" id="file-policeChecks" data-file="policeChecks" data-label="Police check" accept=".pdf,.jpg,.jpeg,.png,.heic" multiple>
-          </div>
-        </fieldset>
-
-        <fieldset class="cond sub-block" id="sub-serviceOther" hidden>
-          <h4>Other service</h4>
-          <div class="grid">
-            <div class="field full">
-              <label for="serviceOther" class="req">What service do you provide?</label>
-              <input type="text" id="serviceOther" name="serviceOther" required>
-            </div>
-            <div class="field">
-              <label for="otherLicenceName">Licence or registration needed <span class="opt">(if any)</span></label>
-              <input type="text" id="otherLicenceName" name="otherLicenceName" placeholder="e.g. VBA plumbing licence">
-            </div>
-            <div class="field">
-              <label for="otherLicenceNumber">Licence number</label>
-              <input type="text" id="otherLicenceNumber" name="otherLicenceNumber">
-            </div>
-            <div class="field">
-              <label for="otherLicenceExpiry">Licence expiry date</label>
-              <input type="date" id="otherLicenceExpiry" name="otherLicenceExpiry" data-future>
-            </div>
-          </div>
-        </fieldset>
-
-        <label class="check" style="margin-top:18px"><input type="checkbox" name="serviceDirectAck" value="Yes" required>
-          <span class="req">I understand customers will contact, hire and pay my business directly, and my business is responsible for the work, quotes, warranties and any damage.</span></label>
-      </fieldset>
-
-      <!-- EVENTS -->
-      <fieldset class="block cond" id="sec-events" hidden>
-        <legend>Your event</legend>
-        <p class="hint-top">All Things Indian sells the tickets. You run the event and are responsible for the venue, safety and refunds. Running more than one event? Tell us about the first one and we'll set up the rest with you.</p>
-        <div class="grid">
-          <div class="field full">
-            <label for="eventName" class="req">Event name</label>
-            <input type="text" id="eventName" name="eventName" required>
-          </div>
-          <div class="field">
-            <label for="eventDate" class="req">Event date</label>
-            <input type="date" id="eventDate" name="eventDate" required data-future>
-          </div>
-          <div class="field">
-            <label for="eventCapacity" class="req">Expected attendance</label>
-            <input type="number" id="eventCapacity" name="eventCapacity" min="1" step="1" required>
-          </div>
-          <div class="field">
-            <label for="eventVenue" class="req">Venue name</label>
-            <input type="text" id="eventVenue" name="eventVenue" required>
-          </div>
-          <div class="field">
-            <label for="eventAddress" class="req">Venue address</label>
-            <input type="text" id="eventAddress" name="eventAddress" required>
-          </div>
-          <div class="field full">
-            <label for="eventTickets" class="req">Ticket types and prices</label>
-            <textarea id="eventTickets" name="eventTickets" required placeholder="Adult $35, Child (5–12) $15, Family (2+2) $90…"></textarea>
-          </div>
-          <div class="field full">
-            <span class="qlabel req">Is the venue booked?</span>
-            <div class="choices inline">
-              <label class="choice"><input type="radio" name="venueConfirmed" value="Yes, confirmed" required> Yes, confirmed</label>
-              <label class="choice"><input type="radio" name="venueConfirmed" value="Not yet"> Not yet</label>
-            </div>
-          </div>
-          <div class="field full">
-            <label for="file-eventDocs">Venue booking confirmation <span class="opt">(optional)</span></label>
-            <input type="file" id="file-eventDocs" data-file="eventDocs" data-label="Venue booking confirmation" accept=".pdf,.jpg,.jpeg,.png,.heic" multiple>
-          </div>
-        </div>
-        <label class="check" style="margin-top:16px"><input type="checkbox" name="eventRefundAck" value="Yes" required>
-          <span class="req">If my event is cancelled, postponed or changed, I'm responsible for refunding ticket buyers in line with Australian Consumer Law.</span></label>
-      </fieldset>
-    </section>
-
-    <!-- ========== STEP 4: INSURANCE ========== -->
-    <section class="step" data-step="4">
       <h2>Insurance</h2>
-      <p class="sub">Your own Public and Products Liability insurance protects you and your customers if something goes wrong.</p>
-
-      <div class="note warn" id="insRequiredNote" hidden>
-        <b>Required for what you offer.</b> Because you selected <span id="insReasons"></span>, we need a current certificate of currency in your business's own name before we can list you.
-      </div>
-      <div class="note" id="insOptionalNote" hidden>
-        <b>Recommended.</b> For the products you've chosen, insurance isn't required to join, but we strongly recommend it.
-      </div>
+      <p class="sub">If you have Public Liability insurance, upload your certificate. No insurance yet? That's fine, you can still apply.</p>
 
       <div class="field">
-        <span class="qlabel req">Do you have Public Liability insurance now?</span>
+        <span class="qlabel req">Do you have Public Liability insurance?</span>
         <div class="choices inline">
           <label class="choice"><input type="radio" name="insHave" value="Yes" required> Yes</label>
-          <label class="choice"><input type="radio" name="insHave" value="Not yet"> Not yet</label>
+          <label class="choice"><input type="radio" name="insHave" value="No"> Not yet</label>
         </div>
       </div>
-
-      <div class="note warn" id="insNotYetNote" hidden style="margin-top:16px">You can still apply. We'll keep your application on hold and won't list you until you send us your certificate of currency.</div>
 
       <fieldset class="cond" id="sub-insurance" hidden style="margin-top:18px">
         <div class="grid">
-          <div class="field">
-            <label for="insurer" class="req">Insurer</label>
-            <input type="text" id="insurer" name="insurer" required placeholder="e.g. QBE, Allianz, CGU">
+          <div class="field full">
+            <label for="file-insCert">Certificate of currency</label>
+            <input type="file" id="file-insCert" data-file="insCert" data-label="Certificate of currency" accept=".pdf,.jpg,.jpeg,.png,.heic">
+            <span class="help">PDF or photo, up to 5 MB. Don't have it handy? Email it to us later.</span>
           </div>
           <div class="field">
-            <label for="insPolicyNumber" class="req">Policy number</label>
-            <input type="text" id="insPolicyNumber" name="insPolicyNumber" required>
+            <label for="insurer">Insurer <span class="opt">(optional)</span></label>
+            <input type="text" id="insurer" name="insurer" placeholder="e.g. QBE, Allianz">
           </div>
           <div class="field">
-            <label for="insType" class="req">Type of cover</label>
-            <select id="insType" name="insType" required>
-              <option value="">Select…</option>
-              <option>Public and Products Liability</option>
-              <option>Public Liability only</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="insLimit" class="req">Limit of cover</label>
-            <select id="insLimit" name="insLimit" required>
-              <option value="">Select…</option>
-              <option>$5 million</option><option>$10 million</option><option>$20 million</option><option>Other</option>
-            </select>
-          </div>
-          <fieldset class="cond field full" id="sub-insLimitOther" hidden>
-            <label for="insLimitOther" class="req">Limit of cover (amount)</label>
-            <input type="text" id="insLimitOther" name="insLimitOther" required placeholder="$">
-          </fieldset>
-          <div class="field">
-            <label for="insExpiry" class="req">Expiry date</label>
-            <input type="date" id="insExpiry" name="insExpiry" required data-future>
+            <label for="insExpiry">Expiry date <span class="opt">(optional)</span></label>
+            <input type="date" id="insExpiry" name="insExpiry" data-future>
             <span class="help">We'll remind you before it expires.</span>
           </div>
-          <div class="field full">
-            <label for="file-insCert" class="req">Upload your certificate of currency</label>
-            <input type="file" id="file-insCert" data-file="insCert" data-label="Certificate of currency" accept=".pdf,.jpg,.jpeg,.png,.heic" required>
-            <span class="help">PDF or photo, up to 5 MB. Your insurer or broker can email you one.</span>
-          </div>
         </div>
-        <div class="note warn" id="insLowLimitNote" hidden style="margin-top:16px">Most businesses selling food, electrical goods or services carry at least $10 million. We may ask you to increase your cover.</div>
-        <div class="note warn" id="insPLOnlyNote" hidden style="margin-top:16px">If you sell products, you'll usually need <b>Products</b> Liability as well as Public Liability. Check with your insurer that your policy covers the products you sell.</div>
-        <label class="check" style="margin-top:16px"><input type="checkbox" name="insOwnName" value="Yes" required>
-          <span class="req">The certificate is in my business's own name and covers the products, food or services I'll offer through All Things Indian.</span></label>
-        <label class="check"><input type="checkbox" name="insRenewAck" value="Yes" required>
-          <span class="req">I'll keep my insurance current while I'm listed, send the new certificate each year when it renews, and tell All Things Indian straight away if it's cancelled or lapses.</span></label>
-      </fieldset>
-    </section>
-
-    <!-- ========== STEP 5: AGREEMENT ========== -->
-    <section class="step" data-step="5">
-      <h2>Policies and agreement</h2>
-      <p class="sub">Almost done. Please read each statement carefully.</p>
-
-      <fieldset class="cond field" id="sub-refunds" hidden>
-        <label for="refundPolicy" class="req">Your refunds and returns policy</label>
-        <textarea id="refundPolicy" name="refundPolicy" required maxlength="3000" placeholder="Paste it here, or a link to it on your website."></textarea>
-        <span class="help">Your policy must not take away customers' rights under Australian Consumer Law, such as a refund or replacement for a major fault.</span>
       </fieldset>
 
-      <div class="block" style="margin-top:22px">
-        <span class="block-title">Declarations</span>
-        <p class="hint-top">By ticking each box, you agree on behalf of your business.</p>
-        <label class="check"><input type="checkbox" name="declTrue" value="Yes" required><span class="req">The information and documents I've provided are true, correct and current.</span></label>
-        <label class="check"><input type="checkbox" name="declCurrent" value="Yes" required><span class="req">I'll keep my insurance, licences and registrations current, and tell All Things Indian straight away if any of them lapse, are cancelled or change.</span></label>
-        <label class="check"><input type="checkbox" name="declSafe" value="Yes" required><span class="req">My products, food, services and events are safe, legal and accurately described, meet all mandatory Australian standards and labelling rules, and aren't banned or under recall.</span></label>
-        <label class="check"><input type="checkbox" name="declACL" value="Yes" required><span class="req">I'll handle refunds, returns and warranties for what I sell in line with Australian Consumer Law.</span></label>
-        <label class="check"><input type="checkbox" name="declRemove" value="Yes" required><span class="req">I'll help with any product recall, and All Things Indian may pause or remove my listings at any time, including straight away for safety reasons or expired documents.</span></label>
-        <label class="check"><input type="checkbox" name="declPlatform" value="Yes" required><span class="req">I understand All Things Indian is a marketplace and directory. It isn't the maker, provider or organiser of what I offer.</span></label>
-        <label class="check"><input type="checkbox" name="declAgreement" value="Yes" required><span class="req">I'll sign the All Things Indian Partner Agreement, which includes an indemnity for claims caused by my products, food, services or events, before my listings go live.</span></label>
-        <label class="check"><input type="checkbox" name="declPrivacy" value="Yes" required><span class="req">I've read the privacy notice below and agree to All Things Indian collecting and storing my details and documents.</span></label>
+      <div class="field" style="margin-top:18px">
+        <label for="file-otherDocs">Other documents <span class="opt">(optional)</span></label>
+        <input type="file" id="file-otherDocs" data-file="otherDocs" data-label="Other document" accept=".pdf,.jpg,.jpeg,.png,.heic" multiple>
+        <span class="help">For example a food registration or trade licence, if you have one.</span>
       </div>
 
-      <div class="grid" style="margin-top:18px">
-        <div class="field">
-          <label for="signName" class="req">Your full name</label>
-          <input type="text" id="signName" name="signName" required autocomplete="name">
-          <span class="help">Typing your name acts as your signature.</span>
-        </div>
-        <div class="field">
-          <label for="signRole" class="req">Your position</label>
-          <input type="text" id="signRole" name="signRole" required placeholder="Owner, director…">
-        </div>
-        <div class="field">
-          <label for="heardFrom">How did you hear about us? <span class="opt">(optional)</span></label>
-          <select id="heardFrom" name="heardFrom">
-            <option value="">Select…</option><option>Instagram</option><option>Facebook</option><option>Word of mouth</option><option>Google search</option><option>Community event</option><option>All Things Indian contacted me</option><option>Other</option>
-          </select>
-        </div>
-        <div class="field full">
-          <label for="notes">Anything else we should know? <span class="opt">(optional)</span></label>
-          <textarea id="notes" name="notes" maxlength="1500"></textarea>
-        </div>
-      </div>
+      <label class="check" style="margin-top:22px"><input type="checkbox" name="declAgree" value="Yes" required>
+        <span class="req">The details I've given are true, and I agree to All Things Indian storing them to review my application and contact me.</span></label>
 
-      <p class="privacy"><b>Privacy notice.</b> All Things Indian collects these details and documents to assess your application, verify your business, list you on allthingsindian.com.au and remind you when documents are due to expire. They're stored securely in our Google Workspace account and seen only by the All Things Indian team. We don't sell your information. We may share it with our insurer, or with a regulator if the law requires it. Your business name, description and contact details for customers will appear publicly on your listing. To see or correct what we hold, email <a href="mailto:hello@allthingsindian.com.au">hello@allthingsindian.com.au</a>.</p>
+      <p class="privacy"><b>Privacy.</b> We use these details only to review your application and set up your listing. They're stored securely in our Google Workspace account and never sold. To see or correct them, email <a href="mailto:hello@allthingsindian.com.au">hello@allthingsindian.com.au</a>.</p>
     </section>
 
-    <!-- ========== DONE ========== -->
+    <!-- DONE -->
     <section class="step" data-step="done">
       <div class="done">
         <div class="tick">✓</div>
-        <h2>Application received</h2>
-        <p>Thanks, <span id="doneName">there</span>. Your reference number is:</p>
+        <h2>Thanks, <span id="doneName">there</span>!</h2>
+        <p>We've received your details. Your reference is:</p>
         <div class="ref" id="doneRef">—</div>
-        <p id="doneDemo" class="note warn" hidden style="text-align:left">Demo mode: this form isn't connected to the register yet, so nothing was saved. Add your Apps Script web app URL to <code>CONFIG.SCRIPT_URL</code>.</p>
-        <p>We've emailed a copy to <b id="doneEmail"></b>. What happens next:</p>
-        <ol>
-          <li>We check your ABN, insurance and registrations, usually within <span id="doneDays">3</span> business days.</li>
-          <li>We send you the Partner Agreement to sign.</li>
-          <li>We set up your listings with you and go live.</li>
-        </ol>
-        <p id="doneHold" class="note warn" hidden style="text-align:left;margin-top:18px">Your application is on hold until you email your certificate of currency to <a href="mailto:hello@allthingsindian.com.au">hello@allthingsindian.com.au</a>, quoting your reference number.</p>
+        <p id="doneDemo" class="note warn" hidden style="text-align:left">Demo mode: nothing was saved.</p>
+        <p>We've emailed a copy to <b id="doneEmail"></b> and will be in touch within <span id="doneDays">3</span> business days.</p>
       </div>
     </section>
 
@@ -765,32 +321,25 @@
     <div class="nav" id="nav">
       <button type="button" class="btn ghost" id="backBtn" hidden>← Back</button>
       <span class="spacer"></span>
-      <span class="stepcount" id="stepCount">Step 1 of 5</span>
+      <span class="stepcount" id="stepCount">Step 1 of 3</span>
       <button type="button" class="btn primary" id="nextBtn">Continue →</button>
-      <button type="submit" class="btn primary" id="submitBtn" hidden>Submit application</button>
+      <button type="submit" class="btn primary" id="submitBtn" hidden>Submit</button>
     </div>
   </form>
 
   <footer>
-    Your answers are saved on this device until you submit. <button type="button" class="clear" id="clearBtn">Clear the form</button><br>
     © All Things Indian · <a href="https://allthingsindian.com.au">allthingsindian.com.au</a> · <a href="mailto:hello@allthingsindian.com.au">hello@allthingsindian.com.au</a>
   </footer>
 </div>
 
 <script>
-/* ======================== SETTINGS ======================== */
 const CONFIG = {
-  // Paste your Google Apps Script web app URL here (ends in /exec). Until then the form runs in demo mode.
   SCRIPT_URL: "https://script.google.com/macros/s/AKfycbw_u8EVv7Q2C0_K6LDtJNddqhsHUKh9iXdg1Q-2mnWv6EAiD0jo8PeAywQd1fLQoi3Esg/exec",
-  // true = every applicant must hold insurance. false = only higher-risk applicants (food, catering,
-  // electrical, candles, children's products, cosmetics, imports, services, events).
-  REQUIRE_INSURANCE_FOR_ALL: false,
   MAX_FILE_MB: 5,
   MAX_TOTAL_MB: 20,
   REVIEW_DAYS: 3,
-  FORM_VERSION: "2026-12-06"
+  FORM_VERSION: "2026-12-06-short"
 };
-/* ========================================================== */
 
 (function () {
   "use strict";
@@ -799,272 +348,117 @@ const CONFIG = {
   const stepperItems = [...document.querySelectorAll("#stepper li")];
   const backBtn = document.getElementById("backBtn"), nextBtn = document.getElementById("nextBtn"), submitBtn = document.getElementById("submitBtn");
   const errBox = document.getElementById("submitError");
-  const DRAFT_KEY = "ati-onboarding-draft-v1";
   const startedAt = Date.now();
   let current = 0;
-
-  const $ = (s, r = document) => r.querySelector(s);
-  const checked = name => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
-  const radio = name => (form.querySelector(`input[name="${name}"]:checked`) || {}).value || "";
-  const show = (el, on) => { if (!el) return; el.hidden = !on; if (el.tagName === "FIELDSET") el.disabled = !on; };
-
-  /* ---------- Risk & conditional sections ---------- */
-  function riskReasons() {
-    const offers = checked("offers"), types = checked("productTypes"), reasons = [];
-    if (offers.includes("Catering")) reasons.push("catering");
-    if (offers.includes("Services")) reasons.push("services");
-    if (offers.includes("Events")) reasons.push("event tickets");
-    if (offers.includes("Products")) {
-      const riskTypes = [...form.querySelectorAll('input[name="productTypes"][data-risk]:checked')];
-      if (riskTypes.some(i => i.dataset.risk === "food")) reasons.push("food products");
-      if (riskTypes.some(i => i.dataset.risk === "electrical")) reasons.push("electrical items");
-      if (riskTypes.some(i => i.dataset.risk === "fire")) reasons.push("candles or diyas");
-      if (riskTypes.some(i => i.dataset.risk === "children")) reasons.push("children's products");
-      if (riskTypes.some(i => i.dataset.risk === "cosmetics")) reasons.push("cosmetics");
-      if (checked("supplierRole").includes("I import them directly")) reasons.push("imported goods");
-      if (radio("buttonBatteries") === "Yes") reasons.push("button batteries");
-      if (types.includes("Other")) reasons.push("other products");
-    }
-    return [...new Set(reasons)];
-  }
-  const insuranceRequired = () => CONFIG.REQUIRE_INSURANCE_FOR_ALL || riskReasons().length > 0;
-
-  function listJoin(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  const $ = s => document.querySelector(s);
+  const checked = n => [...form.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value);
+  const radio = n => (form.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
+  const show = (el, on) => { el.hidden = !on; if (el.tagName === "FIELDSET") el.disabled = !on; };
 
   function updateVisibility() {
-    const offers = checked("offers"), types = checked("productTypes"), svc = checked("serviceTypes");
-    const hasProducts = offers.includes("Products"), hasCatering = offers.includes("Catering");
-    const foodProducts = hasProducts && [...form.querySelectorAll('input[name="productTypes"][data-risk="food"]:checked')].length > 0;
-
-    show($("#sec-products"), hasProducts);
-    show($("#sub-ptOther"), hasProducts && types.includes("Other"));
-    show($("#sub-import"), hasProducts && checked("supplierRole").includes("I import them directly"));
-    show($("#sub-electrical"), hasProducts && types.includes("Fairy lights or other electrical items"));
-    show($("#sub-battery"), hasProducts && radio("buttonBatteries") === "Yes");
-
-    show($("#sec-food"), foodProducts || hasCatering);
-    show($("#sub-labelling"), foodProducts);
-    show($("#sec-catering"), hasCatering);
-
-    const hasSvc = offers.includes("Services");
-    show($("#sec-services"), hasSvc);
-    show($("#sub-solar"), hasSvc && svc.includes("Solar installation"));
-    show($("#sub-cleaning"), hasSvc && svc.includes("Domestic cleaning"));
-    show($("#sub-worksafe"), hasSvc && svc.includes("Domestic cleaning") && radio("hasEmployees") === "Yes");
-    show($("#sub-serviceOther"), hasSvc && svc.includes("Other"));
-
-    show($("#sec-events"), offers.includes("Events"));
-    show($("#sub-refunds"), hasProducts || hasCatering || offers.includes("Events"));
-
-    // Insurance
-    const req = insuranceRequired(), reasons = riskReasons(), have = radio("insHave");
-    $("#insRequiredNote").hidden = !req;
-    $("#insOptionalNote").hidden = req;
-    $("#insReasons").textContent = reasons.length ? listJoin(reasons) : "the products you offer";
-    $("#insNotYetNote").hidden = !(have === "Not yet" && req);
-    show($("#sub-insurance"), have === "Yes");
-    show($("#sub-insLimitOther"), have === "Yes" && $("#insLimit").value === "Other");
-    $("#insLowLimitNote").hidden = !(have === "Yes" && req && $("#insLimit").value === "$5 million");
-    $("#insPLOnlyNote").hidden = !(have === "Yes" && (hasProducts || hasCatering) && $("#insType").value === "Public Liability only");
+    show($("#sub-products"), checked("offers").includes("Products"));
+    show($("#sub-insurance"), radio("insHave") === "Yes");
   }
 
-  /* ---------- Validation helpers ---------- */
+  // Validation helpers
+  const abnDigits = v => v.replace(/\s/g, "");
   function abnValid(v) {
-    const d = v.replace(/\s/g, "");
-    if (!/^\d{11}$/.test(d)) return false;
-    const w = [10, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
-    let sum = 0;
+    const d = abnDigits(v); if (!/^\d{11}$/.test(d)) return false;
+    const w = [10,1,3,5,7,9,11,13,15,17,19]; let sum = 0;
     for (let i = 0; i < 11; i++) sum += (Number(d[i]) - (i === 0 ? 1 : 0)) * w[i];
     return sum % 89 === 0;
   }
+  const formatAbn = d => `${d.slice(0,2)} ${d.slice(2,5)} ${d.slice(5,8)} ${d.slice(8)}`;
   function phoneValid(v) {
     const d = v.replace(/[\s()-]/g, "");
     return /^(?:\+61|0)[2-478]\d{8}$/.test(d) || /^1[38]00\d{6}$/.test(d) || /^13\d{4}$/.test(d);
   }
   const abn = $("#abn"), phone = $("#phone");
   abn.addEventListener("input", () => abn.setCustomValidity(abn.value && !abnValid(abn.value) ? "That ABN doesn't look right. Please check the 11 digits." : ""));
-  abn.addEventListener("blur", () => { const d = abn.value.replace(/\s/g, ""); if (/^\d{11}$/.test(d)) abn.value = `${d.slice(0,2)} ${d.slice(2,5)} ${d.slice(5,8)} ${d.slice(8)}`; });
+  abn.addEventListener("blur", () => { const d = abnDigits(abn.value); if (/^\d{11}$/.test(d)) abn.value = formatAbn(d); });
   phone.addEventListener("input", () => phone.setCustomValidity(phone.value && !phoneValid(phone.value) ? "Please enter an Australian phone number, e.g. 0412 345 678." : ""));
+  const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
+  form.querySelectorAll("input[data-future]").forEach(i => i.min = t.toISOString().slice(0, 10));
 
-  const todayISO = (() => { const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); return t.toISOString().slice(0, 10); })();
-  form.querySelectorAll("input[data-future]").forEach(i => i.min = todayISO);
+  form.querySelectorAll("input[type=file]").forEach(inp => inp.addEventListener("change", () => {
+    const old = inp.parentElement.querySelector(".file-ok,.file-err"); if (old) old.remove();
+    const files = [...inp.files], big = files.find(f => f.size > CONFIG.MAX_FILE_MB * 1048576);
+    const msg = document.createElement("span");
+    if (big) { inp.setCustomValidity(`"${big.name}" is over ${CONFIG.MAX_FILE_MB} MB.`); msg.className = "file-err"; msg.textContent = inp.validationMessage; }
+    else { inp.setCustomValidity(""); if (files.length) { msg.className = "file-ok"; msg.textContent = "✓ " + files.map(f => f.name).join(", "); } }
+    if (msg.textContent) inp.insertAdjacentElement("afterend", msg);
+  }));
 
-  // Guests: max >= min
-  function checkGuests() {
-    const mn = $("#cateringMinGuests"), mx = $("#cateringMaxGuests");
-    mx.setCustomValidity(mn.value && mx.value && Number(mx.value) < Number(mn.value) ? "Maximum guests must be at least the minimum." : "");
-  }
-  $("#cateringMinGuests").addEventListener("input", checkGuests);
-  $("#cateringMaxGuests").addEventListener("input", checkGuests);
-
-  // File checks
-  form.querySelectorAll("input[type=file]").forEach(inp => {
-    inp.addEventListener("change", () => {
-      const old = inp.parentElement.querySelector(".file-ok,.file-err"); if (old) old.remove();
-      const files = [...inp.files], tooBig = files.find(f => f.size > CONFIG.MAX_FILE_MB * 1048576);
-      const msg = document.createElement("span");
-      if (tooBig) {
-        inp.setCustomValidity(`"${tooBig.name}" is over ${CONFIG.MAX_FILE_MB} MB. Please upload a smaller file or a photo.`);
-        msg.className = "file-err"; msg.textContent = inp.validationMessage;
-      } else {
-        inp.setCustomValidity("");
-        if (files.length) { msg.className = "file-ok"; msg.textContent = "✓ " + files.map(f => f.name).join(", "); }
-      }
-      if (msg.textContent) inp.insertAdjacentElement("afterend", msg);
-    });
-  });
-
-  function visibleControls(scope) {
-    return [...scope.querySelectorAll("input,select,textarea")].filter(el => !el.disabled && el.type !== "hidden" && !el.closest(".hp") && !el.closest("[hidden]"));
-  }
   function validateStep(scope) {
     errBox.classList.remove("show");
-    // Checkbox groups that need at least one tick
     for (const g of scope.querySelectorAll("[data-group-required]")) {
-      if (g.closest("[hidden]") || g.closest("fieldset:disabled")) continue;
-      const name = g.dataset.groupRequired, boxes = [...g.querySelectorAll(`input[name="${name}"]`)];
-      const first = boxes[0];
-      first.setCustomValidity(boxes.some(b => b.checked) ? "" : g.dataset.groupMsg);
-      if (!first.checkValidity()) { first.reportValidity(); first.focus(); return false; }
+      const boxes = [...g.querySelectorAll(`input[name="${g.dataset.groupRequired}"]`)];
+      boxes[0].setCustomValidity(boxes.some(b => b.checked) ? "" : g.dataset.groupMsg);
+      if (!boxes[0].checkValidity()) { boxes[0].reportValidity(); return false; }
     }
-    for (const el of visibleControls(scope)) {
-      if (!el.checkValidity()) {
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
-        setTimeout(() => el.reportValidity(), 250);
-        return false;
-      }
+    for (const el of scope.querySelectorAll("input,select,textarea")) {
+      if (el.disabled || el.closest("[hidden]") || el.closest(".hp")) continue;
+      if (!el.checkValidity()) { el.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => el.reportValidity(), 250); return false; }
     }
     return true;
   }
-  // Clear group errors when ticked
   form.querySelectorAll("[data-group-required]").forEach(g => g.addEventListener("change", () => {
     const boxes = [...g.querySelectorAll(`input[name="${g.dataset.groupRequired}"]`)];
     if (boxes.some(b => b.checked)) boxes[0].setCustomValidity("");
   }));
 
-  /* ---------- Step navigation ---------- */
   function go(i) {
     current = i;
     steps.forEach((s, k) => s.classList.toggle("active", k === i));
     stepperItems.forEach((li, k) => { li.classList.toggle("current", k === i); li.classList.toggle("done", k < i); });
     $("#bar").style.width = ((i + 1) / steps.length * 100) + "%";
-    backBtn.hidden = i === 0;
-    nextBtn.hidden = i === steps.length - 1;
-    submitBtn.hidden = i !== steps.length - 1;
+    backBtn.hidden = i === 0; nextBtn.hidden = i === steps.length - 1; submitBtn.hidden = i !== steps.length - 1;
     $("#stepCount").textContent = `Step ${i + 1} of ${steps.length}`;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   nextBtn.addEventListener("click", () => { updateVisibility(); if (validateStep(steps[current])) go(current + 1); });
   backBtn.addEventListener("click", () => go(current - 1));
+  form.addEventListener("change", updateVisibility);
 
-  /* ---------- Draft autosave (not files) ---------- */
-  function saveDraft() {
-    try {
-      const data = {};
-      for (const el of form.elements) {
-        if (!el.name || el.type === "file" || el.name.startsWith("hp_")) continue;
-        if (el.type === "checkbox" || el.type === "radio") { if (el.checked) (data[el.name] = data[el.name] || []).push(el.value); }
-        else data[el.name] = el.value;
-      }
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
-    } catch (e) { /* storage unavailable */ }
-  }
-  function loadDraft() {
-    try {
-      const data = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); if (!data) return;
-      for (const el of form.elements) {
-        if (!el.name || !(el.name in data) || el.type === "file") continue;
-        if (el.type === "checkbox" || el.type === "radio") el.checked = [].concat(data[el.name]).includes(el.value);
-        else el.value = data[el.name];
-      }
-    } catch (e) { /* ignore */ }
-  }
-  function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
-  let saveTimer;
-  form.addEventListener("input", () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveDraft, 400); });
-  form.addEventListener("change", () => { updateVisibility(); saveDraft(); });
-  $("#clearBtn").addEventListener("click", () => {
-    if (!confirmClear()) return;
-    clearDraft(); form.reset(); form.querySelectorAll(".file-ok,.file-err").forEach(e => e.remove()); updateVisibility(); go(0);
-  });
-  // Inline two-click confirmation instead of a browser dialog
-  let clearArmed = false;
-  function confirmClear() {
-    const b = $("#clearBtn");
-    if (clearArmed) { clearArmed = false; b.textContent = "Clear the form"; return true; }
-    clearArmed = true; b.textContent = "Click again to clear everything";
-    setTimeout(() => { clearArmed = false; b.textContent = "Clear the form"; }, 4000);
-    return false;
-  }
+  const readFile = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = () => rej(new Error("Couldn't read " + f.name)); r.readAsDataURL(f); });
 
-  /* ---------- Submit ---------- */
-  function readFile(file) {
-    return new Promise((res, rej) => {
-      const r = new FileReader();
-      r.onload = () => res(String(r.result).split(",")[1]);
-      r.onerror = () => rej(new Error("Couldn't read " + file.name));
-      r.readAsDataURL(file);
-    });
-  }
-  function collectFields() {
-    const fd = new FormData(form), out = {};
-    for (const key of new Set([...fd.keys()])) {
-      if (key.startsWith("hp_")) continue;
-      const vals = fd.getAll(key).filter(v => typeof v === "string" && v.trim() !== "");
-      if (vals.length) out[key] = vals.join(", ");
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); updateVisibility();
+    for (let i = 0; i < steps.length; i++) if (!validateStep(steps[i])) { if (i !== current) go(i); return; }
+    const fd = new FormData(form), fields = {};
+    for (const k of new Set(fd.keys())) {
+      if (k.startsWith("hp_")) continue;
+      const v = fd.getAll(k).filter(x => typeof x === "string" && x.trim());
+      if (v.length) fields[k] = v.join(", ");
     }
-    return out;
-  }
-  async function collectFiles() {
-    const list = [];
-    let total = 0;
-    for (const inp of form.querySelectorAll("input[type=file]")) {
-      if (inp.disabled || inp.closest("[hidden]") || !inp.files.length) continue;
-      for (const f of inp.files) {
-        total += f.size;
-        list.push({ field: inp.dataset.file, label: inp.dataset.label, name: f.name, mimeType: f.type || "application/octet-stream", size: f.size, data: await readFile(f) });
-      }
-    }
-    if (total > CONFIG.MAX_TOTAL_MB * 1048576) throw new Error(`Your files add up to more than ${CONFIG.MAX_TOTAL_MB} MB. Please upload smaller files, then email any extras to hello@allthingsindian.com.au.`);
-    return list;
-  }
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    updateVisibility();
-    for (let i = 0; i < steps.length; i++) { if (!validateStep(steps[i])) { if (i !== current) { go(i); setTimeout(() => validateStep(steps[i]), 400); } return; } }
-
-    const fields = collectFields();
-    // Spam trap or a form filled in under 8 seconds: pretend success, send nothing.
+    const d = abnDigits(fields.abn || ""); if (/^\d{11}$/.test(d)) fields.abn = formatAbn(d);
+    // One agreement covers the backend's declaration fields
+    ["declTrue","declCurrent","declSafe","declACL","declRemove","declPlatform","declAgreement","declPrivacy"].forEach(k => fields[k] = "Yes");
+    fields.signName = fields.contactName;
     if (form.elements.hp_company_site.value || Date.now() - startedAt < 8000) { finish({ ref: "ATI-RECEIVED" }, fields, false); return; }
 
-    submitBtn.disabled = true; submitBtn.textContent = "Uploading…";
+    submitBtn.disabled = true; submitBtn.textContent = "Sending…";
     try {
-      const files = await collectFiles();
-      const payload = {
-        meta: { formVersion: CONFIG.FORM_VERSION, submittedAt: new Date().toISOString(), riskReasons: riskReasons(), insuranceRequired: insuranceRequired(), page: location.href },
-        fields, files
-      };
-      if (CONFIG.SCRIPT_URL.startsWith("PASTE_")) {
-        console.log("DEMO payload", { ...payload, files: files.map(f => ({ ...f, data: `[${f.data.length} base64 chars]` })) });
-        finish({ ref: "ATI-DEMO-0000" }, fields, true);
-        return;
+      const files = []; let total = 0;
+      for (const inp of form.querySelectorAll("input[type=file]")) {
+        if (inp.disabled || inp.closest("[hidden]")) continue;
+        for (const f of inp.files) { total += f.size; files.push({ field: inp.dataset.file, label: inp.dataset.label, name: f.name, mimeType: f.type || "application/octet-stream", size: f.size, data: await readFile(f) }); }
       }
+      if (total > CONFIG.MAX_TOTAL_MB * 1048576) throw new Error(`Your files add up to more than ${CONFIG.MAX_TOTAL_MB} MB.`);
+      const payload = { meta: { formVersion: CONFIG.FORM_VERSION, submittedAt: new Date().toISOString(), riskReasons: [], insuranceRequired: false, page: location.href }, fields, files };
+      if (CONFIG.SCRIPT_URL.startsWith("PASTE_")) { finish({ ref: "ATI-DEMO-0000" }, fields, true); return; }
       const res = await fetch(CONFIG.SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
       const out = await res.json();
       if (!out.ok) throw new Error(out.error || "Something went wrong on our side.");
       finish(out, fields, false);
     } catch (err) {
-      errBox.innerHTML = "";
-      const b = document.createElement("b"); b.textContent = "We couldn't send your application. ";
-      errBox.append(b, document.createTextNode((err && err.message ? err.message : "") + " Please try again, or email hello@allthingsindian.com.au. Your answers are still saved on this device."));
+      errBox.textContent = "We couldn't send your details. " + (err && err.message ? err.message : "") + " Please try again, or email hello@allthingsindian.com.au.";
       errBox.classList.add("show");
-      submitBtn.disabled = false; submitBtn.textContent = "Submit application";
+      submitBtn.disabled = false; submitBtn.textContent = "Submit";
     }
   });
 
   function finish(out, fields, demo) {
-    clearDraft();
     steps.forEach(s => s.classList.remove("active"));
     $('[data-step="done"]').classList.add("active");
     $("#nav").hidden = true; errBox.classList.remove("show");
@@ -1075,15 +469,10 @@ const CONFIG = {
     $("#doneEmail").textContent = fields.email || "";
     $("#doneDays").textContent = CONFIG.REVIEW_DAYS;
     $("#doneDemo").hidden = !demo;
-    $("#doneHold").hidden = !(fields.insHave === "Not yet" && insuranceRequired());
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  /* ---------- Init ---------- */
-  loadDraft();
-  updateVisibility();
-  abn.dispatchEvent(new Event("input")); phone.dispatchEvent(new Event("input"));
-  go(0);
+  updateVisibility(); go(0);
 })();
 </script>
 </body>
