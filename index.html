@@ -162,7 +162,7 @@
   </header>
 
   <h1>Sell with All Things Indian</h1>
-  <p class="lede">Tell us about your business in about 3 minutes. We'll review it and get in touch to set up your listings.</p>
+  <p class="lede">It only takes about 3 minutes. We'll have a look and get back to you to set up your listings.</p>
 
   <ol class="stepper" id="stepper"><li>Your business</li><li>What you sell</li><li>Insurance</li></ol>
   <div class="bar"><span id="bar"></span></div>
@@ -193,7 +193,7 @@
           <input type="text" id="contactName" name="contactName" required autocomplete="name">
         </div>
         <div class="field">
-          <label for="phone" class="req">Mobile or phone</label>
+          <label for="phone" class="req">Phone (mobile or landline)</label>
           <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="04xx xxx xxx">
         </div>
         <div class="field full">
@@ -209,7 +209,7 @@
         <div class="field">
           <label for="state" class="req">State</label>
           <select id="state" name="state" required autocomplete="address-level1">
-            <option value="">…</option><option>VIC</option><option>NSW</option><option>QLD</option><option>SA</option><option>WA</option><option>TAS</option><option>ACT</option><option>NT</option>
+            <option value="">Select</option><option>VIC</option><option>NSW</option><option>QLD</option><option>SA</option><option>WA</option><option>TAS</option><option>ACT</option><option>NT</option>
           </select>
         </div>
         <div class="field">
@@ -228,7 +228,7 @@
     <!-- STEP 2 -->
     <section class="step" data-step="2">
       <h2>What you sell</h2>
-      <p class="sub">Pick what applies and tell us a little about it.</p>
+      <p class="sub">Tick what applies and tell us a bit about it.</p>
 
       <div class="field" data-group-required="offers" data-group-msg="Choose at least one.">
         <span class="qlabel req">I'd like to</span>
@@ -265,10 +265,10 @@
     <!-- STEP 3 -->
     <section class="step" data-step="3">
       <h2>Insurance</h2>
-      <p class="sub">If you have Public Liability insurance, upload your certificate. No insurance yet? That's fine, you can still apply.</p>
+      <p class="sub">If you've got Public Liability insurance, upload your certificate. No insurance yet? No worries, you can still apply.</p>
 
       <div class="field">
-        <span class="qlabel req">Do you have Public Liability insurance?</span>
+        <span class="qlabel req">Have you got Public Liability insurance?</span>
         <div class="choices inline">
           <label class="choice"><input type="radio" name="insHave" value="Yes" required> Yes</label>
           <label class="choice"><input type="radio" name="insHave" value="No"> Not yet</label>
@@ -280,7 +280,7 @@
           <div class="field full">
             <label for="file-insCert">Certificate of currency</label>
             <input type="file" id="file-insCert" data-file="insCert" data-label="Certificate of currency" accept=".pdf,.jpg,.jpeg,.png,.heic">
-            <span class="help">PDF or photo, up to 5 MB. Don't have it handy? Email it to us later.</span>
+            <span class="help">PDF or photo, up to 5 MB. Don't have it handy? No dramas, just email it to us later.</span>
           </div>
           <div class="field">
             <label for="insurer">Insurer <span class="opt">(optional)</span></label>
@@ -288,7 +288,7 @@
           </div>
           <div class="field">
             <label for="insExpiry">Expiry date <span class="opt">(optional)</span></label>
-            <input type="date" id="insExpiry" name="insExpiry" data-future>
+            <input type="text" id="insExpiry" name="insExpiry" data-ausdate inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off">
             <span class="help">We'll remind you before it expires.</span>
           </div>
         </div>
@@ -310,8 +310,8 @@
     <section class="step" data-step="done">
       <div class="done">
         <div class="tick">✓</div>
-        <h2>Thanks, <span id="doneName">there</span>!</h2>
-        <p>We've received your details. Your reference is:</p>
+        <h2>Thanks heaps, <span id="doneName">mate</span>!</h2>
+        <p>We've got your details. Your reference number is:</p>
         <div class="ref" id="doneRef">—</div>
         <p id="doneDemo" class="note warn" hidden style="text-align:left">Demo mode: nothing was saved.</p>
         <p>We've emailed a copy to <b id="doneEmail"></b> and will be in touch within <span id="doneDays">3</span> business days.</p>
@@ -379,8 +379,17 @@ const CONFIG = {
   abn.addEventListener("input", () => abn.setCustomValidity(abn.value && !abnValid(abn.value) ? "That ABN doesn't look right. Please check the 11 digits." : ""));
   abn.addEventListener("blur", () => { const d = abnDigits(abn.value); if (/^\d{11}$/.test(d)) abn.value = formatAbn(d); });
   phone.addEventListener("input", () => phone.setCustomValidity(phone.value && !phoneValid(phone.value) ? "Please enter an Australian phone number, e.g. 0412 345 678." : ""));
-  const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
-  form.querySelectorAll("input[data-future]").forEach(i => i.min = t.toISOString().slice(0, 10));
+  // Australian date entry: DD/MM/YYYY, must be a real date and not in the past
+  const parseAus = v => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v); if (!m) return null;
+    const d = new Date(+m[3], +m[2] - 1, +m[1]); return d.getDate() === +m[1] && d.getMonth() === +m[2] - 1 ? d : null; };
+  const toIso = v => { const d = parseAus(v); return d ? `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}` : v; };
+  form.querySelectorAll("input[data-ausdate]").forEach(i => i.addEventListener("input", () => {
+    let d = i.value.replace(/\D/g, "").slice(0, 8);
+    if (d.length > 4) d = d.slice(0,2) + "/" + d.slice(2,4) + "/" + d.slice(4); else if (d.length > 2) d = d.slice(0,2) + "/" + d.slice(2);
+    i.value = d;
+    const today = new Date(); today.setHours(0,0,0,0); const dt = parseAus(d);
+    i.setCustomValidity(!d ? "" : !dt ? "Please enter the date as DD/MM/YYYY, e.g. 30/06/2027." : dt < today ? "That date has already passed." : "");
+  }));
 
   form.querySelectorAll("input[type=file]").forEach(inp => inp.addEventListener("change", () => {
     const old = inp.parentElement.querySelector(".file-ok,.file-err"); if (old) old.remove();
@@ -434,6 +443,7 @@ const CONFIG = {
       if (v.length) fields[k] = v.join(", ");
     }
     const d = abnDigits(fields.abn || ""); if (/^\d{11}$/.test(d)) fields.abn = formatAbn(d);
+    form.querySelectorAll("input[data-ausdate]").forEach(i => { if (fields[i.name]) fields[i.name] = toIso(fields[i.name]); });
     // One agreement covers the backend's declaration fields
     ["declTrue","declCurrent","declSafe","declACL","declRemove","declPlatform","declAgreement","declPrivacy"].forEach(k => fields[k] = "Yes");
     fields.signName = fields.contactName;
@@ -467,7 +477,7 @@ const CONFIG = {
     stepperItems.forEach(li => { li.classList.remove("current"); li.classList.add("done"); });
     $("#bar").style.width = "100%";
     $("#doneRef").textContent = out.ref;
-    $("#doneName").textContent = (fields.contactName || "there").split(" ")[0];
+    $("#doneName").textContent = (fields.contactName || "mate").split(" ")[0];
     $("#doneEmail").textContent = fields.email || "";
     $("#doneDays").textContent = CONFIG.REVIEW_DAYS;
     $("#doneDemo").hidden = !demo;
